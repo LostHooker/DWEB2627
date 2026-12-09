@@ -18,7 +18,7 @@ function App({ datosPagina }) {
   // 3. Añade su enlace al menú y compara ruta para aplicar la clase activo.
   switch (ruta) {
     case '/':
-      pagina = <Inicio />;
+      pagina = <Inicio cifras={datosPagina.cifras} />;
       break;
     case '/js-basico':
       pagina = <JsBasico />;

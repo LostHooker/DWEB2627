@@ -12,6 +12,21 @@ import './index.css';
 const root = createRoot(document.getElementById('root'));
 
 const datosPagina = {};
+
+if (window.location.pathname === '/') {
+    const [grupos, agenda] = await Promise.all([
+        apiFestival.listarGrupos(),
+        apiFestival.listarAgenda(),
+    ]);
+
+    datosPagina.cifras = {
+        grupos: grupos.length,
+        actuaciones: agenda.actuaciones.length,
+        fechas: agenda.fechas.length,
+        escenarios: agenda.escenarios.length,
+    };
+}
+
 if (window.location.pathname === '/cartel') {
     datosPagina.grupos = await apiFestival.listarGrupos();
 }
