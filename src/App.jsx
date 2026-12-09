@@ -39,7 +39,7 @@ function App({ datosPagina }) {
       );
       break;
     case '/detalle':
-      pagina = <DetalleGrupo grupo={datosPagina.grupo} />;
+      pagina = <DetalleGrupo grupo={datosPagina.grupo} actuaciones = {datosPagina.actuaciones}/>;
       break;
     default:
       ruta = '/';

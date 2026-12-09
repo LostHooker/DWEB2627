@@ -13,6 +13,7 @@ const root = createRoot(document.getElementById('root'));
 
 const datosPagina = {};
 
+
 if (window.location.pathname === '/') {
     const [grupos, agenda] = await Promise.all([
         apiFestival.listarGrupos(),
@@ -34,7 +35,17 @@ if (window.location.pathname === '/detalle') {
     const parametros = new URLSearchParams(window.location.search);
     const id = parametros.get('id');
     datosPagina.grupo = null;
-    if (id) datosPagina.grupo = await apiFestival.obtenerGrupo(id);
+    datosPagina.actuaciones = [];
+
+    if (id) {
+        const grupo = await apiFestival.obtenerGrupo(id);
+        datosPagina.grupo = grupo;
+
+        if (grupo !== null) {
+            const agenda = await apiFestival.listarAgenda();
+            datosPagina.actuaciones = agenda.actuaciones;
+        }
+    }
 }
 
 if (window.location.pathname === '/agenda') {

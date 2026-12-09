@@ -56,3 +56,19 @@ export function crearOpciones(opciones) {
     }
     return filas;
 }
+
+export function crearFilasActuacionesGrupo(actuaciones, grupoId) {
+    const filas = [];
+
+    for (const actuacion of actuaciones) {
+        if (actuacion.grupoId !== grupoId) continue;
+
+        filas.push(
+            <li key={actuacion.id} className="fila-agenda">
+                <p>{actuacion.fecha} · {actuacion.hora} · {actuacion.escenario}</p>
+            </li>
+        );
+    }
+
+    return filas;
+}
