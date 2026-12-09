@@ -4,16 +4,30 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 // App es el componente que describe la interfaz de este primer paso.
 import App from './App.jsx';
+import * as apiFestival from './utils/apiFestival.js';
 // Importar el CSS aplica estos estilos a la página.
 import './index.css';
 
 // Buscamos el contenedor declarado en index.html y creamos una raíz de React.
 const root = createRoot(document.getElementById('root'));
 
-// render muestra App dentro del contenedor. Las etiquetas con mayúscula
-// representan componentes de React; las minúsculas representan elementos HTML.
+const datosPagina = {};
+if (window.location.pathname === '/cartel') {
+    datosPagina.grupos = await apiFestival.listarGrupos();
+}
+if (window.location.pathname === '/detalle') {
+    const parametros = new URLSearchParams(window.location.search);
+    const id = parametros.get('id');
+    datosPagina.grupo = null;
+    if (id) datosPagina.grupo = await apiFestival.obtenerGrupo(id);
+}
+
+if (window.location.pathname === '/agenda') {
+    datosPagina.agenda = await apiFestival.listarAgenda();
+}
+
 root.render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
+    <StrictMode>
+        <App datosPagina={datosPagina} />
+    </StrictMode>
 );

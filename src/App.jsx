@@ -1,10 +1,12 @@
 import Inicio from './pages/Inicio.jsx';
 import JsBasico from './pages/JsBasico.jsx';
 import Eventos from './pages/Eventos.jsx';
-
+import Cartel from './pages/Cartel.jsx';
+import Agenda from './pages/Agenda.jsx';
+import DetalleGrupo from './pages/DetalleGrupo.jsx';
 // Un componente es una función que devuelve una descripción de la interfaz.
 // Su nombre empieza por mayúscula para que React lo reconozca como componente.
-function App() {
+function App({ datosPagina }) {
   // Leemos la ruta al cargar la aplicación. Los enlaces recargan el documento.
   let ruta = window.location.pathname;
   let pagina;
@@ -24,8 +26,22 @@ function App() {
     case '/eventos':
       pagina = <Eventos />;
       break;
+    case '/cartel':
+      pagina = <Cartel grupos={datosPagina.grupos} />;
+      break;
+    case '/agenda':
+      pagina = (
+          <Agenda
+              actuaciones={datosPagina.agenda.actuaciones}
+              fechas={datosPagina.agenda.fechas}
+              escenarios={datosPagina.agenda.escenarios}
+          />
+      );
+      break;
+    case '/detalle':
+      pagina = <DetalleGrupo grupo={datosPagina.grupo} />;
+      break;
     default:
-      // Si la ruta no está definida, mostramos Inicio y destacamos su enlace.
       ruta = '/';
       pagina = <Inicio />;
       break;
@@ -33,31 +49,33 @@ function App() {
   // JSX permite escribir marcado parecido a HTML dentro de JavaScript.
   // Los paréntesis agrupan el JSX de varias líneas que devuelve la función.
   return (
-    <>
-      {/* Los comentarios dentro de JSX se escriben entre llaves. */}
-      <header className="barra-festival">
-        <span className="logo-festival" aria-hidden="true">♫</span>
-        <span className="nombre-festival">Festival React</span>
-        <nav aria-label="Menú principal">
-          {/* En JSX, las llaves permiten usar expresiones de JavaScript dentro
+      <>
+        {/* Los comentarios dentro de JSX se escriben entre llaves. */}
+        <header className="barra-festival">
+          <span className="logo-festival" aria-hidden="true">♫</span>
+          <span className="nombre-festival">Festival React</span>
+          <nav aria-label="Menú principal">
+            {/* En JSX, las llaves permiten usar expresiones de JavaScript dentro
               del marcado. React evalúa la expresión y utiliza su resultado.
               Las llaves admiten expresiones, pero no sentencias como if o for. */}
-          <a href="/" className={ruta === '/' ? 'activo' : ''}>Inicio</a>
-          <a href="/js-basico" className={ruta === '/js-basico' ? 'activo' : ''}>JS Básico</a>
-          <a href="/eventos" className={ruta === '/eventos' ? 'activo' : ''}>Eventos</a>
-        </nav>
-      </header>
+            <a href="/" className={ruta === '/' ? 'activo' : ''}>Inicio</a>
+            <a href="/js-basico" className={ruta === '/js-basico' ? 'activo' : ''}>JS Básico</a>
+            <a href="/eventos" className={ruta === '/eventos' ? 'activo' : ''}>Eventos</a>
+            <a href="/cartel" className={ruta === '/cartel' ? 'activo' : ''}>Cartel</a>
+            <a href="/agenda" className={ruta === '/agenda' ? 'activo' : ''}>Agenda</a>
+          </nav>
+        </header>
 
-      {/* main contiene el contenido principal, separado de las barras fijas. */}
-      <main className="festival">
-        {/* Mostramos el componente que ha seleccionado el switch. */}
-        {pagina}
-      </main>
+        {/* main contiene el contenido principal, separado de las barras fijas. */}
+        <main className="festival">
+          {/* Mostramos el componente que ha seleccionado el switch. */}
+          {pagina}
+        </main>
 
-      <footer>
-        <p>DAM2 - Desarrollo Web en Entorno Cliente</p>
-      </footer>
-    </>
+        <footer>
+          <p>DAM2 - Desarrollo Web en Entorno Cliente</p>
+        </footer>
+      </>
   );
 }
 
